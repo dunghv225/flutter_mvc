@@ -23,8 +23,8 @@ class ProductRepository {
         queryParams: queryParams,
       );
 
-      return (response['products'] as List)
-          .map((product) => Product.fromJson(product))
+      return (response['products'] as List<dynamic>)
+          .map((product) => Product.fromJson(product as Map<String, dynamic>))
           .toList();
     } catch (e) {
       throw Exception('Failed to get products: $e');
@@ -34,7 +34,7 @@ class ProductRepository {
   Future<Product> getProductById(String id) async {
     try {
       final response = await _apiProvider.get('/products/$id');
-      return Product.fromJson(response['product']);
+      return Product.fromJson(response['product'] as Map<String, dynamic>);
     } catch (e) {
       throw Exception('Failed to get product: $e');
     }
@@ -61,7 +61,7 @@ class ProductRepository {
         },
       );
 
-      return Product.fromJson(response['product']);
+      return Product.fromJson(response['product'] as Map<String, dynamic>);
     } catch (e) {
       throw Exception('Failed to create product: $e');
     }
@@ -90,7 +90,7 @@ class ProductRepository {
         body: body,
       );
 
-      return Product.fromJson(response['product']);
+      return Product.fromJson(response['product'] as Map<String, dynamic>);
     } catch (e) {
       throw Exception('Failed to update product: $e');
     }
@@ -107,7 +107,7 @@ class ProductRepository {
   Future<List<String>> getCategories() async {
     try {
       final response = await _apiProvider.get('/products/categories');
-      return List<String>.from(response['categories']);
+      return List<String>.from(response['categories'] as Iterable<dynamic>);
     } catch (e) {
       throw Exception('Failed to get categories: $e');
     }

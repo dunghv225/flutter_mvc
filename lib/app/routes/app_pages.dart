@@ -12,7 +12,7 @@ import 'package:flutter_getx_mvc_architecture_guide/app/routes/app_routes.dart';
 import 'package:get/get.dart';
 
 class AppPages {
-  static const String INITIAL = Routes.INITIAL;
+  static const String INITIAL = Routes.LOGIN;
 
   static final List<GetPage> routes = [
     GetPage(
